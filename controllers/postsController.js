@@ -1,7 +1,9 @@
 const posts = require("../data/posts");
 
 //index
-function index(req, res) {}
+function index(req, res) {
+  res.json(posts);
+}
 
 //show
 function show(req, res) {}
