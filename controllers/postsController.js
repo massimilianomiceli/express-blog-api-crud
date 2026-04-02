@@ -2,7 +2,12 @@ const posts = require("../data/posts");
 
 //index
 function index(req, res) {
-  res.json(posts);
+  if (req.query.tag) {
+    filteredPost = posts.filter((post) => post.tags.includes(req.query.tag));
+    res.json(filteredPost);
+  } else {
+    res.json(posts);
+  }
 }
 
 //show
