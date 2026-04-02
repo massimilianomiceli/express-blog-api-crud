@@ -9,7 +9,7 @@ function index(req, res) {
 function show(req, res) {
   const id = parseInt(req.params.id);
   const post = posts.find((post) => post.id === id);
-  if (!posts) {
+  if (!post) {
     res.status(404);
     return res.json({
       status: "404",
@@ -30,6 +30,20 @@ function update(req, res) {}
 function modify(req, res) {}
 
 //destroy
-function destroy(req, res) {}
+function destroy(req, res) {
+  const id = parseInt(req.params.id);
+  const post = posts.find((post) => post.id === id);
+  if (!post) {
+    res.status(404);
+    return res.json({
+      status: "404",
+      error: "Not found",
+      message: "Post non trovato",
+    });
+  }
+  posts.splice(posts.indexOf(post), 1);
+  console.log(posts);
+  res.sendStatus(204);
+}
 
 module.exports = { index, show, store, update, modify, destroy };
