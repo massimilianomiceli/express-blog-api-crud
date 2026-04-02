@@ -6,7 +6,19 @@ function index(req, res) {
 }
 
 //show
-function show(req, res) {}
+function show(req, res) {
+  const id = parseInt(req.params.id);
+  const post = posts.find((post) => post.id === id);
+  if (!posts) {
+    res.status(404);
+    return res.json({
+      status: "404",
+      error: "Not found",
+      message: "Post non trovato",
+    });
+  }
+  res.json(post);
+}
 
 //store
 function store(req, res) {}
